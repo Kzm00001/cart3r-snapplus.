@@ -1,0 +1,91 @@
+
+const express = require("express");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+const crypto = require("crypto");
+const path = require("path");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(helmet());
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
+
+app.use("/api/", rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30
+}));
+
+const requests = new Map();
+
+function hash(value) {
+  return crypto.createHash("sha256").update(value).digest("hex");
+}
+
+app.post("/api/request", (req, res) => {
+  const { username, phone } = req.body || {};
+
+  if (
+    typeof username !== "string" ||
+    typeof phone !== "string" ||
+    username.trim().length < 2 ||
+    phone.trim().length < 8 ||
+    username.length > 40 ||
+    phone.length > 25
+  ) {
+    return res.status(400).json({ error: "Informations invalides." });
+  }
+
+  const id = crypto.randomUUID();
+
+  requests.set(id, {
+    username: username.trim(),
+    phone: phone.trim(),
+    codeHash: null,
+    expiresAt: 0,
+    attempts: 0,
+    verified: false
+  });
+
+  res.json({
+    id,
+    message: "Demande enregistrée. Un code de confirmation peut être envoyé manuellement."
+  });
+});
+
+app.post("/api/verify", (req, res) => {
+  const { id, code } = req.body || {};
+  const record = requests.get(id);
+
+  if (!record || record.verified) {
+    return res.status(400).json({ error: "Demande introuvable." });
+  }
+
+  if (!record.codeHash || Date.now() > record.expiresAt) {
+    return res.status(400).json({ error: "Code expiré ou non disponible." });
+  }
+
+  if (record.attempts >= 5) {
+    return res.status(429).json({ error: "Trop de tentatives." });
+  }
+
+  record.attempts++;
+
+  if (typeof code !== "string" || !/^\d{6}$/.test(code)) {
+    return res.status(400).json({ error: "Code invalide." });
+  }
+
+  if (hash(code) !== record.codeHash) {
+    return res.status(400).json({ error: "Code incorrect." });
+  }
+
+  record.verified = true;
+  record.codeHash = null;
+
+  res.json({ verified: true, message: "Numéro confirmé." });
+});
+
+app.listen(PORT, () => {
+  console.log(`Serveur lancé sur le port ${PORT}`);
+});
