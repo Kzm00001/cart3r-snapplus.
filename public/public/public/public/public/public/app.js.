@@ -1,0 +1,39 @@
+
+const form = document.getElementById("requestForm");
+const verifyForm = document.getElementById("verifyForm");
+const message = document.getElementById("message");
+
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.style.color = success ? "#16834a" : "#c0392b";
+}
+
+form?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!username || !phone) {
+    showMessage("Remplis les deux champs.");
+    return;
+  }
+
+  showMessage("Demande envoyée. Suis les instructions affichées.");
+
+  // Aucun code n'est envoyé automatiquement.
+  // La vérification manuelle sera configurée côté serveur.
+});
+
+verifyForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const code = document.getElementById("code").value.trim();
+
+  if (!/^\d{6}$/.test(code)) {
+    showMessage("Entre un code à 6 chiffres.");
+    return;
+  }
+
+  showMessage("La vérification du code sera disponible après la configuration du serveur.");
+});
