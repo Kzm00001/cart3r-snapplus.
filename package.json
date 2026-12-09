@@ -1,0 +1,13 @@
+{
+  "name": "cart3r-snapplus-manual-verification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent phone-number verification demo with manually sent SMS codes",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}
