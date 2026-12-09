@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirmation de numéro</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CART3R <span>+</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">CONFIRMATION DE NUMÉRO</div>
+      <h1>Confirme ton<br><span>numéro.</span></h1>
+      <p class="intro">Entre ton pseudo et ton numéro de téléphone pour commencer.</p>
+
+      <div class="panel">
+        <p class="secure-note">
+          Cette confirmation est gérée par CART3R et n'est pas une vérification officielle de Snapchat.
+        </p>
+
+        <form id="requestForm">
+          <label for="username">Pseudo Snapchat</label>
+          <input id="username" maxlength="40" placeholder="Ton pseudo" required>
+
+          <label for="phone">Numéro de téléphone</label>
+          <input id="phone" type="tel" placeholder="+324xxxxxxxx" required>
+
+          <button type="submit" class="primary">Continuer →</button>
+        </form>
+
+        <div id="requestMessage" class="message"></div>
+
+        <div class="divider"></div>
+
+        <h2>Confirmer ton numéro</h2>
+        <p>Entre le code temporaire reçu par SMS.</p>
+
+        <form id="verifyForm">
+          <label for="verifyPhone">Numéro de téléphone</label>
+          <input id="verifyPhone" type="tel" placeholder="+324xxxxxxxx" required>
+
+          <label for="code">Code à 6 chiffres</label>
+          <input id="code" inputmode="numeric" maxlength="6" placeholder="000000" required>
+
+          <button type="submit" class="secondary">Confirmer</button>
+        </form>
+
+        <div id="verifyMessage" class="message"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    CART3R — Service indépendant, non affilié à Snapchat ou Snap Inc.
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
